@@ -121,7 +121,6 @@ const makeBudgetHTML = (budget: IBudget) => {
           </div>
           <div class="info">
             <h1>Ailton Weder</h1>
-            <h3>Rua Anísio José Ioca, 482. SJRP, SP</h3>
             <div style="display: flex; align-items: flex-start; height: 26px">
               <div style="margin-right: 10px">
                 <svg
