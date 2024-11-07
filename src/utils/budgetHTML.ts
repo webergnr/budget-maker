@@ -110,15 +110,11 @@ const makeBudgetHTML = (budget: IBudget) => {
       </head>
       <body>
         <header>
-          <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; width: 300px; height: 120px;">
-            <img
-              src="${logoBase64}"
-              alt=""
-              width="300"
-              height="auto"
-            />
-            <h3 style="padding-top: 12px; color: #010066; font-weight: bold;">www.jwperfuracoes.com.br</h3>
-          </div>
+          <img
+            src="${logoBase64}"
+            alt=""
+            width="200"
+          />
           <div class="info">
             <h1>Ailton Weder</h1>
             <div style="display: flex; align-items: flex-start; height: 26px">
@@ -214,9 +210,15 @@ const makeBudgetHTML = (budget: IBudget) => {
             <br />
             <br />
             <span style="color: #888888; font-size: 10pt">
-              Obs: Proposta preventiva para perfuração e instalação de poço artesiano com profundidade de <strong>0 à ${
+              Obs: Proposta preventiva para perfuração e instalação de poço
+              artesiano com profundidade de <strong>0 à ${
                 budget.size
-              }</strong> metros ou até o Basalto. Água e energia por conta do cliente. A cotação dos materiais e serviços constados acima poderão variar conforme as condições geológicas do solo, sendo os excedentes cobrados a parte. A qualidade e/ou quantidade de água produzida pelo poço, dependem unicamente do sub-solo.
+              }</strong> metros ou até o
+              Basalto. Água e energia por conta do cliente. A cotação dos materias e
+              serviços constados acima poderão variar de acordo com as condições
+              geológicas do solo sendo os excedente cobrados a parte. A qualidade
+              e/ou quantidade de água produzida pelo poço, dependem unicamente do
+              sub-solo.
             </span>
           </div>
         </section>
@@ -231,7 +233,7 @@ const makeBudgetHTML = (budget: IBudget) => {
             "
           >
             <hr color="#3989c6" width="100%" />
-            JW Perfurações - Comércio de Poços Artesianos e Assistência Técnica
+            JW Perfurações - Comercio de Poços Artesianos e Assistencia Técnica
           </div>
         </section>
       </body>

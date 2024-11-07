@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useMemo} from 'react';
 import {
   Image,
   SafeAreaView,
@@ -103,12 +103,21 @@ const HomeScreen = ({navigation}: Props) => {
   const [deleteId, setDeleteId] = useState<number>(0);
   const [modalDelete, setModalDelete] = useState<boolean>(false);
   const [modalOptions, setModalOptions] = useState<boolean>(false);
+  const [page, setPage] = useState<number>(1);
+
+  const filteredPage = useMemo(
+    () => budgets.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    [budgets, page],
+  );
 
   const handleRemoveItem = async () => {
     await removeBudget({id: deleteId} as IBudget);
     setModalDelete(false);
-    setBudgets(await getBudgets());
+    setBudgets(
+      (await getBudgets()).sort((a, b) => b.date.valueOf() - a.date.valueOf()),
+    );
   };
+
   const handleBkpDataImport = async () => {
     const url = `https://api.github.com/gists/${GIST_ID}`;
 
@@ -187,7 +196,11 @@ const HomeScreen = ({navigation}: Props) => {
 
   useFocusEffect(() => {
     (async () => {
-      setBudgets(await getBudgets());
+      setBudgets(
+        (await getBudgets()).sort(
+          (a, b) => b.date.valueOf() - a.date.valueOf(),
+        ),
+      );
     })();
   });
 
@@ -231,20 +244,57 @@ const HomeScreen = ({navigation}: Props) => {
       </View>
       <SafeAreaView style={{flex: 1}}>
         <ScrollView style={{backgroundColor: '#f1f1f1', padding: 10}}>
-          {budgets
-            .sort((a, b) => b.date.valueOf() - a.date.valueOf())
-            .map(b => (
-              <BudgetItem
-                key={b.id}
-                onShowModalDelete={() => handleDisplayDeleteModal(b)}
-                onNavigateEdit={() =>
-                  navigation.navigate('EditBudget', {
-                    budget: b,
-                  })
-                }
-                budget={b}
-              />
-            ))}
+          {filteredPage.map(b => (
+            <BudgetItem
+              key={b.id}
+              onShowModalDelete={() => handleDisplayDeleteModal(b)}
+              onNavigateEdit={() =>
+                navigation.navigate('EditBudget', {
+                  budget: b,
+                })
+              }
+              budget={b}
+            />
+          ))}
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: 10,
+            }}>
+            <TouchableOpacity
+              style={{
+                padding: 5,
+                backgroundColor: '#00aa00',
+                borderRadius: 999,
+              }}
+              onPress={() => {
+                setPage(page - 1);
+              }}>
+              <Text
+                style={{color: 'white', paddingHorizontal: 8, fontSize: 20}}>
+                {'<'}
+              </Text>
+            </TouchableOpacity>
+            <Text style={{fontSize: 20, fontWeight: 'bold'}}>
+              {page} / {Math.ceil(budgets.length / PAGE_SIZE)}
+            </Text>
+            <TouchableOpacity
+              style={{
+                padding: 5,
+                backgroundColor: '#00aa00',
+                borderRadius: 999,
+              }}
+              onPress={() => {
+                setPage(page + 1);
+              }}>
+              <Text
+                style={{color: 'white', paddingHorizontal: 8, fontSize: 20}}>
+                {'>'}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       </SafeAreaView>
 
