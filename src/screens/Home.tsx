@@ -12,6 +12,7 @@ import {
 const GIST_ID = '<gist>';
 const GH_TOKEN =
   '<gh_token>';
+const PAGE_SIZE = 8;
 
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {RootStackParamList} from '../App';

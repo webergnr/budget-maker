@@ -210,15 +210,9 @@ const makeBudgetHTML = (budget: IBudget) => {
             <br />
             <br />
             <span style="color: #888888; font-size: 10pt">
-              Obs: Proposta preventiva para perfuração e instalação de poço
-              artesiano com profundidade de <strong>0 à ${
-                budget.size
-              }</strong> metros ou até o
-              Basalto. Água e energia por conta do cliente. A cotação dos materias e
-              serviços constados acima poderão variar de acordo com as condições
-              geológicas do solo sendo os excedente cobrados a parte. A qualidade
-              e/ou quantidade de água produzida pelo poço, dependem unicamente do
-              sub-solo.
+            <strong>Obs:</strong> Proposta preventiva para perfuração e instalação de poço artesiano com profundidade de <strong>0 a ${
+              budget.size
+            }</strong> metros, ou até atingir o basalto. Água e energia utilizadas durante a perfuração deverão ser fornecidas pelo cliente. A cotação dos materiais e serviços mencionados acima poderá variar conforme as condições geológicas do solo, sendo os excedentes cobrados à parte. A qualidade e/ou quantidade de água produzida pelo poço depende exclusivamente das características do subsolo.
             </span>
           </div>
         </section>
