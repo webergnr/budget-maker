@@ -13,7 +13,13 @@ const getBudgets = async () => {
         ? (JSON.parse(jsonValues) as TBudgetDateString[])
         : ([] as TBudgetDateString[]);
 
-    return budgets.map(b => ({...b, date: new Date(b.date)})).sort((a, b) => b.date.valueOf() - a.date.valueOf());
+    return budgets
+      .map(b => ({
+        ...b,
+        date: new Date(b.date),
+        budgetType: b.budgetType || 'normal', // Default to 'normal' for backward compatibility
+      }))
+      .sort((a, b) => b.date.valueOf() - a.date.valueOf());
   } catch (e) {
     console.error(e);
     return [];

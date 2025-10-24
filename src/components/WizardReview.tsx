@@ -135,16 +135,26 @@ const WizardReview = ({
             value={localBudget.place}
             onChangeText={t => setLocalBudget(p => ({...p, place: t}))}
           />
-          <FormInput
-            fieldName="Metros do po&ccedil;o"
-            value={localBudget.size}
-            onChangeText={t => setLocalBudget(p => ({...p, size: t}))}
-          />
-          <FormInput
-            fieldName="Condi&ccedil;&otilde;es de pagamento"
-            value={localBudget.payment}
-            onChangeText={t => setLocalBudget(p => ({...p, payment: t}))}
-          />
+          {localBudget.budgetType === 'normal' && (
+            <FormInput
+              fieldName="Metros do po&ccedil;o"
+              value={localBudget.size}
+              onChangeText={t => setLocalBudget(p => ({...p, size: t}))}
+            />
+          )}
+          {localBudget.budgetType === 'normal' ? (
+            <FormInput
+              fieldName="Condi&ccedil;&otilde;es de pagamento"
+              value={localBudget.payment}
+              onChangeText={t => setLocalBudget(p => ({...p, payment: t}))}
+            />
+          ) : (
+            <FormInput
+              fieldName="Descrição"
+              value={localBudget.payment}
+              onChangeText={t => setLocalBudget(p => ({...p, payment: t}))}
+            />
+          )}
           <View
             style={{
               marginTop: 10,

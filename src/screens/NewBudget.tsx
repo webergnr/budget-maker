@@ -1,8 +1,8 @@
-/* eslint-disable no-lone-blocks */
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import React, {useState} from 'react';
 import {Text, View} from 'react-native';
 import {RootStackParamList} from '../App';
+import WizardBudgetType from '../components/WizardBudgetType';
 import WizardItemsDesc from '../components/WizardItemsDesc';
 import WizardName from '../components/WizardName';
 import WizardPhone from '../components/WizardPhone';
@@ -32,6 +32,7 @@ export interface IBudget {
   size: string;
   payment: string;
   items: IItem[];
+  budgetType: 'normal' | 'clean';
 }
 
 type HomeScreenNavigationProp = NativeStackNavigationProp<
@@ -46,6 +47,7 @@ type Props = {
 const NewBudget = ({navigation}: Props) => {
   const [wizardIndex, setWizardIndex] = useState<number>(0);
 
+  const [budgetType, setBudgetType] = useState<'normal' | 'clean'>('normal');
   const [infoName, setInfoName] = useState<string>('');
   const [infoPlace, setInfoPlace] = useState<string>('');
   const [infoPhone, setInfoPhone] = useState<string>('');
@@ -61,6 +63,20 @@ const NewBudget = ({navigation}: Props) => {
   switch (wizardIndex) {
     case 0: {
       return (
+        <WizardBudgetType
+          setBudgetType={type => {
+            setBudgetType(type);
+            if (type === 'clean') {
+              setWizardIndex(10);
+            } else {
+              setWizardIndex(wizardIndex + 1);
+            }
+          }}
+        />
+      );
+    }
+    case 1: {
+      return (
         <WizardName
           nextWizard={() => {
             setWizardIndex(wizardIndex + 1);
@@ -69,7 +85,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 1: {
+    case 2: {
       return (
         <WizardPlace
           nextWizard={() => {
@@ -79,7 +95,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 2: {
+    case 3: {
       return (
         <WizardPhone
           nextWizard={() => {
@@ -89,7 +105,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 3: {
+    case 4: {
       return (
         <WizardPresets
           nextWizard={() => {
@@ -99,9 +115,9 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 4: {
+    case 5: {
       if (presets.length === 0) {
-        setWizardIndex(9);
+        setWizardIndex(10);
       }
       return (
         <WizardItemsDesc
@@ -113,7 +129,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 5: {
+    case 6: {
       return (
         <WizardQtys
           nextWizard={() => {
@@ -124,7 +140,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 6: {
+    case 7: {
       return (
         <WizardPrice
           nextWizard={() => {
@@ -135,7 +151,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 7: {
+    case 8: {
       return (
         <WizardWorkPrice
           nextWizard={() => {
@@ -146,7 +162,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 8: {
+    case 9: {
       return (
         <WizardSize
           nextWizard={() => {
@@ -156,7 +172,7 @@ const NewBudget = ({navigation}: Props) => {
         />
       );
     }
-    case 9: {
+    case 10: {
       return (
         <WizardReview
           currentBudget={{
@@ -168,6 +184,7 @@ const NewBudget = ({navigation}: Props) => {
             phone: infoPhone,
             items,
             payment: 'À vista',
+            budgetType,
           }}
           setBudget={handleSaveBudget}
         />

@@ -204,16 +204,16 @@ const makeBudgetHTML = (budget: IBudget) => {
         <section>
           <div style="width: 10px; background-color: #3989c6"></div>
           <div style="width: 100%; margin-left: 10px">
-            <span>Condições de pagamento: <strong>${
-              budget.payment
-            }</strong> </span>
+            ${
+              budget.budgetType === 'normal'
+                ? `<span>Condições de pagamento: <strong>${budget.payment}</strong> </span>
             <br />
             <br />
             <span style="color: #888888; font-size: 10pt">
-            <strong>Obs:</strong> Proposta preventiva para perfuração e instalação de poço artesiano com profundidade de <strong>0 a ${
-              budget.size
-            }</strong> metros, ou até atingir o basalto. Água e energia utilizadas durante a perfuração deverão ser fornecidas pelo cliente. A cotação dos materiais e serviços mencionados acima poderá variar conforme as condições geológicas do solo, sendo os excedentes cobrados à parte. A qualidade e/ou quantidade de água produzida pelo poço depende exclusivamente das características do subsolo.
-            </span>
+            <strong>Obs:</strong> Proposta preventiva para perfuração e instalação de poço artesiano com profundidade de <strong>0 a ${budget.size}</strong> metros, ou até atingir o basalto. Água e energia utilizadas durante a perfuração deverão ser fornecidas pelo cliente. A cotação dos materiais e serviços mencionados acima poderá variar conforme as condições geológicas do solo, sendo os excedentes cobrados à parte. A qualidade e/ou quantidade de água produzida pelo poço depende exclusivamente das características do subsolo.
+            </span>`
+                : `<span>${budget.payment}</span>`
+            }
           </div>
         </section>
         <section>

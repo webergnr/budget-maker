@@ -8,10 +8,8 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
+import {GH_TOKEN, GIST_ID} from '@env';
 
-const GIST_ID = '<gist>';
-const GH_TOKEN =
-  '<gh_token>';
 const PAGE_SIZE = 8;
 
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
@@ -64,7 +62,8 @@ const BudgetItem = (props: IBudgetItemProps) => {
         marginTop: 8,
         marginBottom: 8,
         borderWidth: 2,
-        backgroundColor: '#e8e8e8',
+        backgroundColor:
+          props.budget.budgetType === 'normal' ? '#e8e8e8' : '#a8e8a8',
         borderColor: 'gray',
         borderRadius: 10,
       }}
